@@ -131,6 +131,7 @@ button[data-do="flip8"],button[data-do="backphoto"],button[data-do="turn9"],butt
 
 /* Keep the floating monitor clear of evidence controls. */
 body:has(#overlay:not([hidden]) .audit13) #mobile7{visibility:hidden}
+.see14{margin:14px 0 4px;font-size:13px;opacity:.7}
 </style></head>
 <body><!-- 老楊　我沒辭職。查 wax17。第一張單留在牆裡，別讓它聽見你唸原件。 --><div id="mobile7" hidden></div><div id="app"><p style="padding:10vw" id="loadBox14">正在搬出值班錄影…<br><progress aria-label="載入值班室" style="width:200px;accent-color:#aec7ae"></progress><br><small id="loadNote14">全部內容約 9 MB，第一次開啟需要一點時間。<br>請停留在這一頁，不要關閉。</small></p><script>(function(){var t0=Date.now(),n=document.getElementById("loadNote14");var iv=setInterval(function(){if(!document.getElementById("loadNote14")){clearInterval(iv);return}var sec=Math.round((Date.now()-t0)/1000);if(sec>=12)n.innerHTML="還在下載中（已等 "+sec+" 秒）。<br>網路較慢時可能需要一兩分鐘，請不要關閉。"},1000);window.addEventListener("error",function(e){if(!document.getElementById("loadNote14")||!e||!e.message)return;clearInterval(iv);n.innerHTML="載入失敗。請重新整理，或改用最新版的 Chrome／Safari 開啟。"})})()</script></div><div id="overlay" hidden></div><div id="alert" role="status" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" seed="23" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="B"/></filter></defs></svg><script>
@@ -322,7 +323,7 @@ function inbox(){return `${s.route9&&has(7)&&routes9[s.route9]?row('branch9',rou
  ${!has(0)?'<p>桶底撈起的銅牌只剩「許」。舊信箱表放在管理室電腦。請依目前用途核對表位。</p>'+field('meter','銅牌編號','核印'):'<p>已查對　C17 許戶　／　現為四樓洗衣間</p>'}
  ${has(0)&&!has(1)?'<p>附件缺漏　請從受理時段的錄影截記正在挪動的物件。</p>':''}
  ${has(1)?s.lamp?'<p>照明決定已送達　／　'+(s.lamp==='on'?'常亮':'感應')+'</p>':'<p>確認一次後無法遠端變更。用電狀態會影響同一迴路的另一支鏡頭。群組回覆將隨本聯複寫。</p><div class="answers">'+B('light:on','改成常亮','cta')+B('light:auto','維持感應','cta')+'</div>':''}
- ${has(3)&&!has(7)?field('oldroom','舊門牌　／　晚報、投書、相簿任查兩件　已查 ' + archiveCount() + ' 件','補登','numeric'):''}
+ ${has(3)&&!has(7)?field('oldroom',archiveCount()>=2?'舊門牌　／　資料已查齊，請在這裡補登':'舊門牌　／　晚報、投書、相簿任查兩件　已查 ' + archiveCount() + ' 件','補登','numeric'):''}
  ${has(19)?'<div class="revoke">撤單通知　「人都出來了。」　來自管理室</div>':''}
  ${act('decide',has(8)?'通報或撤單':'處理工單')}</article><div class="rows">${row('log','交班簿　／　12 月 7 日','老楊手寫　·　簽到紀錄','note')}${has(20)?row('revision','版本紀錄　／　#1207','本機異動歷程','case'):''}${row('invite','總幹事　／　來電','23:00　·　通話轉寫','phone')}${row('coin','洗衣機重複扣款','403　·　17:30 已退幣')}</div>`}
 function plan(){
@@ -364,7 +365,7 @@ function group(){
 }
 function ack11(v){
  const cl=plain(String(v).normalize('NFKC')).replace(/\s+/g,'').match(/[^，。,.、！!～~…「」『』?？]+[?？]?/g)||[];
- const core=/^(?:(?:我|人)(?:现在|还|就|正|也|一直|刚到)?在(?:这里|这边|这儿|这|管理室|值班室|柜台|值班|岗|上班|管理室里|值班室里|的)?(?:值班)?|在(?:这里|这边|这儿|这|管理室|值班室|柜台|值班|岗|的)?|有(?:的|人|我|我在|人在)?(?:我在)?|(?:管理室|值班室|柜台)(?:有人|有我|我在)|是我|我到了|我刚到|我来了|我正在值班|正在值班)$/;
+ const core=/^(?:(?:我|人)(?:现在|还|就|正|也|一直|刚到)?在(?:这里|这边|这儿|这|管理室|值班室|柜台|值班|岗|上班|管理室里|值班室里|的)?(?:值班)?|在(?:这里|这边|这儿|这|管理室|值班室|柜台|值班|岗|的)?|有(?:的|人|我|我在|人在)?(?:我在)?|(?:管理室|值班室|柜台)(?:有人|有我|我在)|是我|我到了|我刚到|我来了|我正在值班|正在值班|我(?:就)?是(?:今晚|今天|今夜|这班|新来)?(?:的)?(?:夜班|代班|值班|值夜|管理员|代理|警卫|保全)(?:的)?(?:人员|人)?|(?:今晚|今天|今夜)(?:是)?我(?:值班|代班|值夜|上班))$/;
  return cl.slice(0,3).some(c=>!/[?？]$|吗|么$/.test(c)&&core.test(c.replace(/[喔哦噢啊呀啦唷哟耶嘛呢了欸诶咧捏哈]+$/,'')))
 }
 function chatSend(v){
@@ -374,7 +375,7 @@ function chatSend(v){
  if(!d&&!has(3)&&((!/[?？吗嗎]/.test(v)&&/^(有的?|有人|有啊|在|在的|有我在|我(人|还|就|现在)?在(这里|这边|值班室|管理室|值班|岗|呢|的|啊)?|我在这里值班|是我|我来接班了|在岗|我在上班|我到了|我在这|我在呀|我在这儿|人在|有我|有我在这里|有人我在|我在管理室里|我在值班室里|在啊|有的我在|我在这边值班|我在管理室值班)$/.test(q.replace(/[，。,.、？！!?～~…「」\s]/g,'')))||ack11(v))){s.ack10=v;
  if(!has(3)){solve(3);r='你看上面那張照片。小葳好像有話要跟你說。'}else r='已經給你看過那張照片了。'}
  else if(d&&has(10)&&/萝卜糕|菜头粿|萝卜粿/.test(q)&&/分开|另|分装|单独|分着|分袋|放旁边|另外|分两包|装旁边|分包/.test(q)&&/酱/.test(q)){solve(14);r='就是那袋。你再看看留單最後是誰改的。'}
- else if(!d&&!has(3))r='我在確認管理室有沒有人。您在的話，回一聲就好。';
+ else if(!d&&!has(3)){s.ackMiss14=(s.ackMiss14||0)+1;r=s.ackMiss14>=2?'先別管照片。你人在管理室的話，回我一句「我在」就好。':'我在確認管理室有沒有人。您在的話，回一聲就好。'}
  else if(d&&has(23)&&/签|作证|证词|证明|补登|登记|访客|证人|具名/.test(q)) { r='我簽。媽媽那晚把雨鞋往我手裡一塞，左右都拿反了。她平常最在意這種事。證詞留在公開簿。';if(solve(24)){noteFreeze8();fx('fax');notify('印表機送出你的字跡。');} }
  else if(reply5(q,d))r=reply5(q,d);
  else if(/妈|秀枝|早餐/.test(q))r='妳找「巷口早點」。菜單翻過來還有她的字。';
@@ -896,7 +897,7 @@ function trace13(){
  para('顯示名稱　林太太　403 林秋月|只覆核社區大廳的公開原帖與附件。你發言後的回覆串另行存檔。|哪些節錄並非林秋月本人送出？請圈選全部不符的紀錄。')+
  para('以下時間以群組顯示為準。純文字未暫存，照片會在網路恢復後重新送達。')+
  source14.map(([t,x],j)=>'<button type="button" data-do="circle13:'+j+'" class="auditrow13 '+(chosen.includes(j)?'chosen13':'')+'" aria-pressed="'+chosen.includes(j)+'"><time>'+t+'</time><span>'+x+'</span></button>').join('')+'</article>'+
- '<div id="reason13" role="status"></div>'+act('prove13','核對圈選　·　'+chosen.length)+act('goTrace13','翻出住戶群原件'))
+ '<div id="reason13" role="status"></div>'+'<p class="see14">'+T('查閱原件')+'</p>'+B('see13:photo','照片傳送明細　／　'+(s.photoRead141?'已閱':'未閱'),'outline')+B('see13:term','門禁登入紀錄　／　'+(s.sessionRead141?'已閱':'未閱'),'outline')+act('prove13','核對圈選　·　'+chosen.length)+act('goTrace13','翻出住戶群原件'))
 }
 function redrawTrace14(){
  const h=document.querySelector('.mbody'),y=h?.scrollTop||0,oy=$('overlay').scrollTop||0;
@@ -904,9 +905,9 @@ function redrawTrace14(){
 }
 function prove13(){
  if(!s.sessionRead141||!s.photoRead141){
-  $('reason13').textContent=T('這份節錄缺了附件和連線紀錄。回去查原件，再核對來源。');return
+  $('reason13').textContent=T('還沒看過：'+[!s.photoRead141&&'照片傳送明細',!s.sessionRead141&&'門禁登入紀錄'].filter(Boolean).join('、')+'。可以從上面「查閱原件」打開。');return
  }
- if(!matched14()){bench7.fail('群組引文');s.auditTries141=(s.auditTries141||0)+1;save();$('reason13').textContent=T(!picked14().length?'請先圈選可疑的訊息。':s.auditTries141===1?'有一則的時間要再看一次。':'通知上顯示的是送達時間。照片可能更早就離開手機了。');return}
+ if(!matched14()){if(!picked14().length){$('reason13').textContent=T('請先圈選可疑的訊息。');return}bench7.fail('群組引文');s.auditTries141=(s.auditTries141||0)+1;save();$('reason13').textContent=T(s.auditTries141===1?'再對照一下送出和送達的時間。':'通知上顯示的是送達時間。照片可能更早就離開手機了。');return}
  pop('23:02　／　寄件備份','<article class="paper log7 audit13">'+fileHead('403　林秋月','23:02')+para('四則文字的來源相同。只有一則附了你的回覆。|「管理室現在有人嗎？」|發送端　000　　收件人　D-07|回覆　已併入 23:38 申請單')+'</article>'+para('外線裡，林太太還在說話。|「你等一下啊，我下樓去找你。你別再回它了。」')+act('bind13','把回覆夾回去'))
 }
 function locker10(){let r=s.route9||0;return para('楊明富　／　'+(r?'前班留物驗證':'私人櫃')+'|'+lockerData10()[1])+(r?B('branch9','查收件匣的留物','outline')+B('slip12',files12[r].title,'outline')+B('other13','本班收件　／　'+files12[r].doc,'outline'):'')+field('pass',r?'留物核對':'私人櫃密碼','登入',r&&r!==3?'text':'numeric')}
@@ -979,6 +980,8 @@ function handle(a){
  case'other13':other13();break;
  case'circle13':if(s.audit13&&source14[n]){const p=picked14();s.picked14=p.includes(n)?p.filter(x=>x!==n):[...p,n];redrawTrace14()}break;
  case'sessions141':terminalSessions141();break;
+ case'see13':{if(v==='photo')handle('photo141');else terminalSessions141();const o=$('overlay');(o.querySelector('.mbody')||o).insertAdjacentHTML('beforeend',T(B('back13','回覆核表','cta')));break}
+ case'back13':trace13();break;
  case'photo141':
   if(s.audit13){recordEvidence('photo');s.photoRead141=true;save();pop('群組照片　／　傳送明細','<article class="paper log7">'+fileHead('P07　／　附件暫存','12 / 07')+para('發送端　403 住戶手機|22:58:41　已送出|23:00:02　網路錯誤，由伺服器重試|23:02:31　再次重試|23:03:06　已送達')+'</article>'+act('close','回群組'))}
   break;
@@ -1064,7 +1067,7 @@ function handle(a){
  if(s.dates.dialFails>=3){s.dates.dialFails=0;s.dates.dialLock=Date.now()+60000;return pop('白電話','<p>你在試什麼？</p><p>線路保護　60 秒</p>')}}
  return notify(phone==='404'?'這支分機已撤銷。':'線路無人接聽。');
  }s.dates.dialFails=0;
- if(!has(7)){notify('白機尚未復線。要先對上舊門牌。');break}
+ if(!has(7)){notify(has(3)&&archiveCount()>=2?'白機尚未復線。舊址已經查齊了，回工單把舊門牌補登上去。':'白機尚未復線。要先對上舊門牌。');break}
  if(has(11)){calls();break}
  if(solve(10)){let now9=s;[600,1270,1940].forEach(t=>setTimeout(()=>{if(now9===s&&!s.done&&!front)fx('ball')},t));add('牆那邊又敲了三下。');mobile7(10);s.echo=echo6();draw();blink();pop('白機　／　轉寫','<p class="intrude">'+esc(s.echo)+'</p>'+act('lines','接收兩通留言'));}else calls();break}
  case'patch':patch();break;
